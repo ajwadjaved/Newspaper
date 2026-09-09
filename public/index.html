@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Daily Roundup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="paper-texture"></div>
+
+  <div class="newspaper-wrap">
+    <header class="masthead">
+      <div class="masthead-ornament">✦ ✦ ✦</div>
+      <div class="masthead-meta">
+        <span id="edition-date"></span>
+      <span class="masthead-vol">Vol. I · English Edition</span>
+      <span>3-Day Roundup</span>
+      </div>
+      <h1 class="masthead-title">The Daily Roundup</h1>
+      <p class="masthead-tagline">Your curated dispatch from the corners of the internet</p>
+      <div class="masthead-rule"><span></span></div>
+    </header>
+
+    <div class="ticker">
+      <span class="ticker-label">Wire</span>
+      <div class="ticker-track">
+        <div class="ticker-content">
+          <span>Hacker News · front page &amp; Show HN</span>
+          <span>Reddit · r/MachineLearning, r/programming, r/devops</span>
+          <span>Dev.to · top posts by tag</span>
+          <span>Google News · publisher wire</span>
+          <span>Lobsters · hottest threads</span>
+          <span>arXiv · paper abstracts</span>
+          <span>Gemini 3.1 Pro · live web search</span>
+        </div>
+        <div class="ticker-content" aria-hidden="true">
+          <span>Hacker News · front page &amp; Show HN</span>
+          <span>Reddit · r/MachineLearning, r/programming, r/devops</span>
+          <span>Dev.to · top posts by tag</span>
+          <span>Google News · publisher wire</span>
+          <span>Lobsters · hottest threads</span>
+          <span>arXiv · paper abstracts</span>
+          <span>Gemini 3.1 Pro · live web search</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="topic-section">
+      <div class="section-header">
+        <span class="section-label">Select Your Sections</span>
+        <span class="section-hint">Click tags to filter topics</span>
+      </div>
+      <div id="topic-tags" class="topic-tags"></div>
+      <div class="controls">
+        <button id="fetch-btn" class="btn-primary" disabled>
+          <span class="btn-text">Fetch Today's Edition</span>
+        </button>
+        <span id="status" class="status"></span>
+      </div>
+      <div id="ai-status" class="ai-status"></div>
+    </section>
+
+    <section id="front-page" class="front-page">
+      <div class="front-page-hero">
+        <div class="hero-left">
+          <span class="edition-label">From the Editor's Desk</span>
+          <h2 class="hero-headline">No More Doomscrolling<br />Ten Aggregators, One Page</h2>
+          <p class="hero-lede">
+            Pick the sections you care about and we comb Hacker News, Reddit, Dev.to,
+            Lobsters and the publisher wire for everything worth reading from the last
+            seventy-two hours — then write you a proper summary of each piece, so the
+            headline is no longer the whole story.
+          </p>
+          <p class="hero-signoff">— The Editors</p>
+        </div>
+        <div class="hero-middle">
+          <span class="edition-label">In This Edition</span>
+          <ul class="hero-list">
+            <li><strong>Front Page.</strong> The single highest-ranked story of the last three days, given the full lead treatment.</li>
+            <li><strong>More Stories.</strong> Up to thirty further reports, ordered by upvotes, comments and recency.</li>
+            <li><strong>The Summaries.</strong> Each headline opens a written digest of several hundred words, not a teaser.</li>
+            <li><strong>Translation Desk.</strong> Foreign-language reporting is rendered into English before it reaches you.</li>
+          </ul>
+          <div class="hero-quote">
+            <p>“The headline is no longer the whole story.”</p>
+          </div>
+        </div>
+        <aside class="hero-box">
+          <span class="hero-box-title">Today's Numbers</span>
+          <ul class="hero-stats">
+            <li><strong>5</strong><span>Aggregators scraped</span></li>
+            <li><strong>72h</strong><span>Coverage window</span></li>
+            <li><strong>30</strong><span>Stories per edition</span></li>
+            <li><strong>350+</strong><span>Words per summary</span></li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="section-divider"><span>How This Paper Works</span></div>
+
+      <div class="front-page-columns">
+        <article class="fp-col">
+          <span class="fp-num">I.</span>
+          <h3>Choose Your Beat</h3>
+          <p>
+            Tags act like newspaper sections. Select Agentic AI, Security, DevOps or any
+            combination, and each one expands into several search queries behind the scenes.
+          </p>
+        </article>
+        <article class="fp-col">
+          <span class="fp-num">II.</span>
+          <h3>We Work the Wires</h3>
+          <p>
+            Five aggregators are queried in parallel, ranked by engagement and recency,
+            deduplicated, then filtered so only English-language reporting makes the cut.
+          </p>
+        </article>
+        <article class="fp-col">
+          <span class="fp-num">III.</span>
+          <h3>Read Without Leaving</h3>
+          <p>
+            Click any headline for a multi-paragraph summary pulled from the article itself —
+            with the original link waiting at the bottom should you want the full text.
+          </p>
+        </article>
+        <article class="fp-col">
+          <span class="fp-num">IV.</span>
+          <h3>Nothing Gets Past</h3>
+          <p>
+            Paywalls and bot checks are detected and routed around: paper abstracts come from
+            arXiv, and blocked pages fall back to the discussion that surrounded them.
+          </p>
+        </article>
+      </div>
+
+      <div class="front-page-footer">
+        <span class="ornament">❧</span>
+        <p>Press <strong>Fetch Today's Edition</strong> above to go to press.</p>
+      </div>
+    </section>
+
+    <main id="content" class="content hidden">
+      <div class="edition-banner">
+        <div class="edition-left">
+          <span class="edition-label">Special Edition</span>
+          <h2 id="edition-topics"></h2>
+        </div>
+        <div class="edition-right">
+          <div id="source-stats" class="source-stats"></div>
+          <span id="article-count" class="article-count"></span>
+        </div>
+      </div>
+
+      <section id="editors-briefing" class="editors-briefing hidden"></section>
+
+      <article id="lead-story" class="lead-story"></article>
+
+      <div class="section-divider">
+        <span>More Stories</span>
+      </div>
+
+      <div id="article-grid" class="article-grid"></div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-rule"></div>
+      <p>Aggregated from Hacker News · Reddit · Dev.to · Google News · Lobsters</p>
+      <p class="footer-note">English-language articles from the last 3 days · Click any headline for a full summary</p>
+    </footer>
+  </div>
+
+  <!-- Article summary modal -->
+  <div id="modal-overlay" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" data-close-modal aria-label="Close">&times;</button>
+      <div class="modal-header">
+        <span id="modal-kicker" class="modal-kicker"></span>
+        <h2 id="modal-title" class="modal-title"></h2>
+        <div id="modal-meta" class="modal-meta"></div>
+      </div>
+      <div class="modal-rule"></div>
+      <div id="modal-body" class="modal-body">
+        <div class="modal-loading">
+          <span class="loading-bar"></span>
+          <p>Reading and summarizing article…</p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a id="modal-link" class="modal-read-more" href="#" target="_blank" rel="noopener">
+          Read the full article →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
