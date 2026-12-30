@@ -15,6 +15,10 @@ Choose the sections you care about and get the last three days of tech writing
 as one newspaper front page, so you can read one edition instead of scrolling
 ten feeds.
 
+![A sample edition, with stories matching your interests marked](docs/edition.png)
+
+<sub>Screenshot uses sample stories.</sub>
+
 ## Your edition
 
 - **Your sections.** Twenty to choose from, including Agentic AI, Systems, Security and Research Papers. Your choice is remembered in the browser.

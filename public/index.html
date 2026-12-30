@@ -14,7 +14,6 @@
 
   <div class="newspaper-wrap">
     <header class="masthead">
-      <div class="masthead-ornament">✦ ✦ ✦</div>
       <div class="masthead-meta">
         <span id="edition-date"></span>
       <span class="masthead-vol">Vol. I · English Edition</span>
@@ -25,42 +24,10 @@
       <div class="masthead-rule"><span></span></div>
     </header>
 
-    <div class="ticker">
-      <span class="ticker-label">Wire</span>
-      <div class="ticker-track">
-        <div class="ticker-content">
-          <span>Hacker News · front page &amp; Show HN</span>
-          <span>Reddit · r/MachineLearning, r/programming, r/devops</span>
-          <span>Dev.to · top posts by tag</span>
-          <span>Google News · publisher wire</span>
-          <span>Lobsters · hottest threads</span>
-          <span>arXiv · paper abstracts</span>
-          <span>Gemini 3.1 Pro · live web search</span>
-        </div>
-        <div class="ticker-content" aria-hidden="true">
-          <span>Hacker News · front page &amp; Show HN</span>
-          <span>Reddit · r/MachineLearning, r/programming, r/devops</span>
-          <span>Dev.to · top posts by tag</span>
-          <span>Google News · publisher wire</span>
-          <span>Lobsters · hottest threads</span>
-          <span>arXiv · paper abstracts</span>
-          <span>Gemini 3.1 Pro · live web search</span>
-        </div>
-      </div>
-    </div>
-
     <section class="topic-section">
-      <div class="section-header">
-        <span class="section-label">Select Your Sections</span>
-        <span class="section-hint">Click tags to filter topics</span>
-      </div>
-      <div id="topic-tags" class="topic-tags"></div>
-      <div class="interests">
-        <label for="interests">Your interests</label>
-        <input id="interests" type="text" placeholder="e.g. rust, agents, postgres" autocomplete="off" />
-        <span class="section-hint">Matching stories go to the top of your edition</span>
-      </div>
+      <div id="topic-tags" class="topic-tags" role="group" aria-label="Sections"></div>
       <div class="controls">
+        <input id="interests" type="text" aria-label="Your interests" placeholder="Your interests, e.g. rust, agents" autocomplete="off" />
         <button id="fetch-btn" class="btn-primary" disabled>
           <span class="btn-text">Fetch Today's Edition</span>
         </button>
@@ -70,82 +37,8 @@
     </section>
 
     <section id="front-page" class="front-page">
-      <div class="front-page-hero">
-        <div class="hero-left">
-          <span class="edition-label">From the Editor's Desk</span>
-          <h2 class="hero-headline">No More Doomscrolling<br />Ten Aggregators, One Page</h2>
-          <p class="hero-lede">
-            Pick the sections you care about and we comb Hacker News, Reddit, Dev.to,
-            Lobsters and the publisher wire for everything worth reading from the last
-            seventy-two hours — then write you a proper summary of each piece, so the
-            headline is no longer the whole story.
-          </p>
-          <p class="hero-signoff">— The Editors</p>
-        </div>
-        <div class="hero-middle">
-          <span class="edition-label">In This Edition</span>
-          <ul class="hero-list">
-            <li><strong>Front Page.</strong> The single highest-ranked story of the last three days, given the full lead treatment.</li>
-            <li><strong>More Stories.</strong> Up to thirty further reports, ordered by upvotes, comments and recency.</li>
-            <li><strong>The Summaries.</strong> Each headline opens a written digest of several hundred words, not a teaser.</li>
-            <li><strong>Translation Desk.</strong> Foreign-language reporting is rendered into English before it reaches you.</li>
-          </ul>
-          <div class="hero-quote">
-            <p>“The headline is no longer the whole story.”</p>
-          </div>
-        </div>
-        <aside class="hero-box">
-          <span class="hero-box-title">Today's Numbers</span>
-          <ul class="hero-stats">
-            <li><strong>5</strong><span>Aggregators scraped</span></li>
-            <li><strong>72h</strong><span>Coverage window</span></li>
-            <li><strong>30</strong><span>Stories per edition</span></li>
-            <li><strong>350+</strong><span>Words per summary</span></li>
-          </ul>
-        </aside>
-      </div>
-
-      <div class="section-divider"><span>How This Paper Works</span></div>
-
-      <div class="front-page-columns">
-        <article class="fp-col">
-          <span class="fp-num">I.</span>
-          <h3>Choose Your Beat</h3>
-          <p>
-            Tags act like newspaper sections. Select Agentic AI, Security, DevOps or any
-            combination, and each one expands into several search queries behind the scenes.
-          </p>
-        </article>
-        <article class="fp-col">
-          <span class="fp-num">II.</span>
-          <h3>We Work the Wires</h3>
-          <p>
-            Five aggregators are queried in parallel, ranked by engagement and recency,
-            deduplicated, then filtered so only English-language reporting makes the cut.
-          </p>
-        </article>
-        <article class="fp-col">
-          <span class="fp-num">III.</span>
-          <h3>Read Without Leaving</h3>
-          <p>
-            Click any headline for a multi-paragraph summary pulled from the article itself —
-            with the original link waiting at the bottom should you want the full text.
-          </p>
-        </article>
-        <article class="fp-col">
-          <span class="fp-num">IV.</span>
-          <h3>Nothing Gets Past</h3>
-          <p>
-            Paywalls and bot checks are detected and routed around: paper abstracts come from
-            arXiv, and blocked pages fall back to the discussion that surrounded them.
-          </p>
-        </article>
-      </div>
-
-      <div class="front-page-footer">
-        <span class="ornament">❧</span>
-        <p>Press <strong>Fetch Today's Edition</strong> above to go to press.</p>
-      </div>
+      <h2>Today's paper is waiting to be printed</h2>
+      <p>Pick your sections, add what you care about, then fetch. You get the last three days from Hacker News, Reddit, Dev.to, Lobsters, Google News and arXiv, with stories about your interests first.</p>
     </section>
 
     <main id="content" class="content hidden">

@@ -177,7 +177,6 @@ function renderStory(article, isLead = false) {
       ${titleButton(article, 'h3')}
       <div class="story-meta">${formatRelative(article.publishedAt)}</div>
       <p class="story-summary teaser">${escapeHtml(teaserText(article.summary))}</p>
-      <span class="click-hint">Click headline for full summary</span>
       ${engagement}
     </article>
   `;
