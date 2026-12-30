@@ -1384,3 +1384,6 @@ body.modal-open {
     margin: 0 1.25rem;
   }
 }
+
+.interests { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem; margin: 1rem 0; }
+.interests input { font: inherit; padding: 0.45rem 0.8rem; min-width: min(22rem, 100%); background: transparent; border: 1px solid currentColor; }

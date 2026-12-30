@@ -1,5 +1,6 @@
 const selectedTopics = new Set();
 let topics = [];
+let lastEdition = null;
 let articlesIndex = new Map();
 let appConfig = { aiEnabled: false, model: '' };
 
@@ -100,6 +101,50 @@ function savedSections() {
   }
 }
 
+/* words you care about: stories that mention them lead the edition */
+function interestWords() {
+  return (document.getElementById('interests')?.value || '')
+    .toLowerCase()
+    .split(',')
+    .map((w) => w.trim())
+    .filter(Boolean);
+}
+
+function matchesFor(article) {
+  const text = `${article.title} ${article.summary || ''}`.toLowerCase();
+  // whole words only, so "ai" does not match "maintain"
+  return interestWords().filter((word) =>
+    new RegExp(`(^|[^a-z0-9])${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`).test(text)
+  );
+}
+
+function forYouBadge(article) {
+  const hits = matchesFor(article);
+  return hits.length ? `<span class="ai-badge">For you: ${escapeHtml(hits.join(', '))}</span>` : '';
+}
+
+/* stable sort: within equal matches the server's ranking is kept */
+function byInterest(articles) {
+  return [...articles].sort((a, b) => matchesFor(b).length - matchesFor(a).length);
+}
+
+function initInterests() {
+  const input = document.getElementById('interests');
+  try {
+    input.value = localStorage.getItem('roundup-interests') || '';
+  } catch {
+    /* private browsing */
+  }
+  input.addEventListener('input', () => {
+    try {
+      localStorage.setItem('roundup-interests', input.value);
+    } catch {
+      /* private browsing */
+    }
+    if (lastEdition) renderEdition(lastEdition);
+  });
+}
+
 function titleButton(article, headingTag) {
   const id = articleId(article);
   return `<${headingTag}><button type="button" class="story-title-btn" data-article-id="${id}">${escapeHtml(article.title)}</button></${headingTag}>`;
@@ -117,7 +162,7 @@ function renderStory(article, isLead = false) {
 
   if (isLead) {
     return `
-      <div class="story-kicker"><span class="source-badge">${escapeHtml(article.source)}</span> · Lead Story ${aiBadge}</div>
+      <div class="story-kicker"><span class="source-badge">${escapeHtml(article.source)}</span> · Lead Story ${aiBadge} ${forYouBadge(article)}</div>
       ${titleButton(article, 'h2')}
       <div class="story-meta">${formatRelative(article.publishedAt)} · via ${escapeHtml(article.source)}</div>
       <p class="story-summary teaser">${escapeHtml(teaserText(article.summary, 220))}</p>
@@ -128,7 +173,7 @@ function renderStory(article, isLead = false) {
 
   return `
     <article class="story-card">
-      <div class="story-kicker"><span class="source-badge">${escapeHtml(article.source)}</span> ${aiBadge}</div>
+      <div class="story-kicker"><span class="source-badge">${escapeHtml(article.source)}</span> ${aiBadge} ${forYouBadge(article)}</div>
       ${titleButton(article, 'h3')}
       <div class="story-meta">${formatRelative(article.publishedAt)}</div>
       <p class="story-summary teaser">${escapeHtml(teaserText(article.summary))}</p>
@@ -148,6 +193,7 @@ function bindStoryClicks(container) {
 }
 
 function renderEdition(data) {
+  lastEdition = data;
   editionTopicsEl.textContent = data.topics.join(' · ');
   articleCountEl.textContent = `${data.total} articles found`;
 
@@ -187,7 +233,7 @@ function renderEdition(data) {
     return;
   }
 
-  const [lead, ...rest] = data.articles;
+  const [lead, ...rest] = byInterest(data.articles);
   leadStoryEl.innerHTML = renderStory(lead, true);
   articleGridEl.innerHTML = rest.map((a) => renderStory(a)).join('');
 
@@ -452,6 +498,7 @@ async function renderAIStatus() {
 async function init() {
   editionDateEl.textContent = formatDate(new Date());
   initModal();
+  initInterests();
 
   try {
     const cfgRes = await fetch('/api/config');

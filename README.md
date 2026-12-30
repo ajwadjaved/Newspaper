@@ -18,6 +18,7 @@ ten feeds.
 ## Your edition
 
 - **Your sections.** Twenty to choose from, including Agentic AI, Systems, Security and Research Papers. Your choice is remembered in the browser.
+- **Your interests.** Type a few words, such as `rust, agents`, and matching stories are marked and moved to the top.
 - **One front page.** Stories are deduplicated and ranked by recency and engagement.
 - **Summaries on demand.** A short blurb for each story, with a fuller summary when you open it.
 - **No key needed.** Without a model, summaries are extracted locally.
