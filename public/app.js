@@ -77,8 +77,27 @@ function renderTags() {
         btn.classList.add('selected');
       }
       fetchBtn.disabled = selectedTopics.size === 0;
+      saveSections();
     });
   });
+}
+
+/* your sections are your taste: remember them for the next edition */
+function saveSections() {
+  try {
+    localStorage.setItem('roundup-sections', JSON.stringify([...selectedTopics]));
+  } catch {
+    /* private browsing: the choice lasts until the page closes */
+  }
+}
+
+function savedSections() {
+  try {
+    const ids = JSON.parse(localStorage.getItem('roundup-sections'));
+    return Array.isArray(ids) ? ids : null;
+  } catch {
+    return null;
+  }
 }
 
 function titleButton(article, headingTag) {
@@ -447,7 +466,7 @@ async function init() {
     topics = await res.json();
     renderTags();
 
-    ['agentic-ai', 'ai-models', 'software-eng'].forEach((id) => {
+    (savedSections() ?? ['agentic-ai', 'ai-models', 'software-eng']).forEach((id) => {
       if (topics.some((t) => t.id === id)) {
         selectedTopics.add(id);
       }
