@@ -1,27 +1,26 @@
+<div align="center">
+
 # The Daily Roundup
 
-A local newspaper-style reader that pulls together the best tech articles from across the web, ranks them by topic, and writes proper summaries so you can skim the edition instead of doomscrolling ten feeds.
+**Your daily tech newsletter, edited to your taste.**
 
 ![Node.js](https://img.shields.io/badge/node-%3E%3D18-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-## What it does
+[Quick start](#quick-start) · [Sources](#sources) · [Configuration](#configuration) · [API](#api)
 
-Pick the sections you care about — Agentic AI, Systems, DevOps, Research Papers, and more — and **The Daily Roundup** fetches a curated front page from the last 72 hours. Each story comes with a brief blurb and an expandable full summary, fetched and written on demand.
+</div>
 
-**Sources wired in:**
+Choose the sections you care about and get the last three days of tech writing
+as one newspaper front page, so you can read one edition instead of scrolling
+ten feeds.
 
-| Source | What it covers |
-|--------|----------------|
-| Hacker News | Front page & Show HN |
-| Reddit | r/MachineLearning, r/programming, r/devops |
-| Dev.to | Top posts by tag |
-| Google News | Publisher wire |
-| Lobsters | Hottest threads |
-| arXiv | Paper abstracts |
-| Gemini (optional) | Live web search for AI discovery |
+## Your edition
 
-Articles are deduplicated, ranked by recency and engagement, and translated to English when needed.
+- **Your sections.** Twenty to choose from, including Agentic AI, Systems, Security and Research Papers. Your choice is remembered in the browser.
+- **One front page.** Stories are deduplicated and ranked by recency and engagement.
+- **Summaries on demand.** A short blurb for each story, with a fuller summary when you open it.
+- **No key needed.** Without a model, summaries are extracted locally.
 
 ## Quick start
 
@@ -34,6 +33,20 @@ npm start
 ```
 
 Open **http://localhost:3847** in your browser.
+
+## Sources
+
+| Source | What it covers |
+|--------|----------------|
+| Hacker News | Front page & Show HN |
+| Reddit | r/MachineLearning, r/programming, r/devops |
+| Dev.to | Top posts by tag |
+| Google News | Publisher wire |
+| Lobsters | Hottest threads |
+| arXiv | Paper abstracts |
+| Gemini (optional) | Live web search for AI discovery |
+
+Articles are deduplicated, ranked by recency and engagement, and translated to English when needed.
 
 ## Configuration
 
@@ -55,6 +68,16 @@ Copy `.env.example` to `.env` and adjust as needed. Everything works out of the 
 - **`cursor-cli`** — Cursor CLI agent. No API key, but 2–5 minutes per article. Summaries are cached for instant re-reads.
 - **`ollama`** — Local Ollama instance for private, offline summarization.
 
+## API
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/topics` | GET | List available topic sections |
+| `/api/roundup` | POST | Fetch articles for selected topics |
+| `/api/summarize` | POST | Generate a full summary for a URL |
+| `/api/summary-cached` | GET | Check for a cached summary |
+| `/api/config` | GET | Current engine, model, and cache stats |
+
 ## Project structure
 
 ```
@@ -67,16 +90,6 @@ Newspaper/
     ├── topics.js          # Preset topic sections & search queries
     └── aggregators/       # Per-source fetchers (HN, Reddit, Dev.to, …)
 ```
-
-## API
-
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/topics` | GET | List available topic sections |
-| `/api/roundup` | POST | Fetch articles for selected topics |
-| `/api/summarize` | POST | Generate a full summary for a URL |
-| `/api/summary-cached` | GET | Check for a cached summary |
-| `/api/config` | GET | Current engine, model, and cache stats |
 
 ## Requirements
 
