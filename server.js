@@ -113,7 +113,7 @@ app.post('/api/roundup', async (req, res) => {
 
 const server = app.listen(PORT, async () => {
   await ollama.refreshAvailability();
-  console.log(`\n  📰  The Daily Roundup — http://localhost:${PORT}`);
+  console.log(`\n  📰  Newspaper — http://localhost:${PORT}`);
   console.log(`      Summary engine: ${engineLabel()}`);
 
   if (selectedEngine() === 'cursor-cli') {

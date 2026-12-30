@@ -1,6 +1,6 @@
 <div align="center">
 
-# The Daily Roundup
+# Newspaper
 
 **Your daily tech newsletter, edited to your taste.**
 
